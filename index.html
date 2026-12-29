@@ -202,7 +202,7 @@
   let moreTimer = null;
 
   const getShareData = () => ({
-    url: 'https://www.melquigrafias.com',
+    url: 'https://melquigrafias.com/',
     text: document.title || 'Melisa Quiroga · Video Editor & Content Creator'
   });
 
@@ -210,8 +210,7 @@
     const { url, text } = getShareData();
     const encUrl = encodeURIComponent(url);
     const encText = encodeURIComponent(text);
-    const encFull = encodeURIComponent(text + ' ' + url);
-    if (waLink) waLink.href = 'https://wa.me/?text=' + encFull;
+    if (waLink) waLink.href = 'https://wa.me/?text=' + encUrl;
     if (fbLink) fbLink.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl;
     if (liLink) liLink.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl;
     if (xLink) xLink.href = 'https://twitter.com/intent/tweet?url=' + encUrl + '&text=' + encText;
@@ -282,7 +281,7 @@
     const { url, text } = getShareData();
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title: document.title || text, text, url });
+        await navigator.share({ title: document.title || text, url });
         setOpen(false);
         return;
       } catch (err) {
